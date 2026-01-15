@@ -1,0 +1,410 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         DataAADHAR SYSTEM ARCHITECTURE                       ║
+║                    Local AI Data Analysis Platform                           ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                           1. USER INTERFACE LAYER                            │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+                              ┌─────────────────┐
+                              │  Streamlit UI   │
+                              │    (app.py)     │
+                              │                 │
+                              │ • File Upload   │
+                              │ • Visualization │
+                              │ • Export Reports│
+                              └────────┬────────┘
+                                       │
+                                       ▼
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                        2. DATA INGESTION & VALIDATION                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+        ┌──────────────────┐              ┌──────────────────────┐
+        │  File Loader     │              │  Data Validator      │
+        │  (loader.py)     │──────────────│ (data_validator.py)  │
+        │                  │              │                      │
+        │ • CSV Import     │              │ • Quality Scoring    │
+        │ • Excel Import   │              │ • Column Classification│
+        │ • Multi-file     │              │ • Null Detection     │
+        │ • Concatenation  │              │ • Readiness Check    │
+        └────────┬─────────┘              └──────────┬───────────┘
+                 │                                   │
+                 └───────────────┬───────────────────┘
+                                 ▼
+
+                    ┌─────────────────────────┐
+                    │   Validated DataFrame   │
+                    └────────────┬────────────┘
+                                 │
+                                 ▼
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                        3. SCHEMA ANALYSIS & ROUTING                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+        ┌──────────────────┐              ┌──────────────────────┐
+        │ Schema Analyzer  │              │  Decision Engine     │
+        │  (analyzer.py)   │──────────────│     (rules.py)       │
+        │                  │              │                      │
+        │ • Detect Types   │              │ • Route Analysis     │
+        │ • Find Date Cols │              │ • Select Models      │
+        │ • Find Numeric   │              │ • Priority Logic     │
+        │ • Find Categories│              │ • Feature Selection  │
+        └────────┬─────────┘              └──────────┬───────────┘
+                 │                                   │
+                 └───────────────┬───────────────────┘
+                                 ▼
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                      4. MACHINE LEARNING PROCESSING                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    ┌────────────────┐  ┌────────────────┐  ┌────────────────┐  ┌──────────────┐
+    │  Forecasting   │  │    Anomaly     │  │   Clustering   │  │  Analytics   │
+    │ (forecast.py)  │  │  (anomaly.py)  │  │ (clustering.py)│  │(analytics.py)│
+    │                │  │                │  │                │  │              │
+    │ • ARIMA Models │  │ • Isolation    │  │ • K-Means      │  │ • Trend Calc │
+    │ • Auto Params  │  │   Forest       │  │ • Elbow Method │  │ • Growth Rate│
+    │ • Future       │  │ • Outlier      │  │ • PCA Reduction│  │ • CUSUM      │
+    │   Prediction   │  │   Detection    │  │ • AI Naming    │  │ • Change Pts │
+    └───────┬────────┘  └───────┬────────┘  └───────┬────────┘  └──────┬───────┘
+            │                   │                   │                   │
+            └───────────────────┴───────────────────┴───────────────────┘
+                                        │
+                                        ▼
+
+                           ┌──────────────────────┐
+                           │   Analysis Results   │
+                           │  (Metrics, Models,   │
+                           │   Clusters, Trends)  │
+                           └──────────┬───────────┘
+                                      │
+                                      ▼
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                        5. VISUALIZATION GENERATION                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+                         ┌─────────────────────┐
+                         │  Visualization      │
+                         │    (plots.py)       │
+                         │                     │
+                         │ • Trend Charts      │
+                         │ • Forecast Overlays │
+                         │ • Cluster Plots     │
+                         │ • Distribution      │
+                         │ • Elbow Curves      │
+                         │ • Accessible Colors │
+                         └──────────┬──────────┘
+                                    │
+                                    ▼
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         6. AI INSIGHTS GENERATION                            │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+                    ┌────────────────────────────┐
+                    │    Ollama LLM Client       │
+                    │   (ollama_client.py)       │
+                    │                            │
+                    │ • Health Checks            │
+                    │ • Model Selection          │
+                    │ • Prompt Engineering       │
+                    │ • Stream Responses         │
+                    │ • Error Handling           │
+                    │ • Retry Logic              │
+                    └────────────┬───────────────┘
+                                 │
+                                 ▼
+                    ┌────────────────────────────┐
+                    │   External Ollama Server   │
+                    │   (localhost:11434)        │
+                    │                            │
+                    │ Models: phi, mistral,      │
+                    │         neural-chat        │
+                    └────────────┬───────────────┘
+                                 │
+                                 ▼
+                    ┌────────────────────────────┐
+                    │   AI-Generated Insights    │
+                    │                            │
+                    │ • Executive Summary        │
+                    │ • Key Findings             │
+                    │ • Risks & Opportunities    │
+                    │ • Recommendations          │
+                    │ • Cluster Names            │
+                    └────────────┬───────────────┘
+                                 │
+                                 ▼
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                            7. OUTPUT & EXPORT                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+        ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐
+        │   Original   │  │   Analysis   │  │  AI Report   │  │   Dataset    │
+        │     CSV      │  │   Summary    │  │    (TXT)     │  │  Info Card   │
+        │   Download   │  │    (TXT)     │  │              │  │    (JSON)    │
+        └──────────────┘  └──────────────┘  └──────────────┘  └──────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+
+                          SUPPORTING INFRASTRUCTURE
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         CROSS-CUTTING COMPONENTS                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────┐  ┌────────────────────┐  ┌────────────────────┐
+│  Configuration     │  │   Logging System   │  │  Exception Handler │
+│   (config.py)      │  │    (logger.py)     │  │  (exceptions.py)   │
+│                    │  │                    │  │                    │
+│ • 130+ Parameters  │  │ • File Logging     │  │ • Custom Errors    │
+│ • Environment Vars │  │ • Console Output   │  │ • Graceful Fails   │
+│ • Feature Flags    │  │ • Rotation         │  │ • User Messages    │
+└────────────────────┘  └────────────────────┘  └────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+
+                              DATA FLOW DIAGRAM
+
+
+User Upload Files
+      │
+      ▼
+Load & Concatenate (ingestion/loader.py)
+      │
+      ▼
+Validate Quality (utils/data_validator.py)
+      │
+      ├─────► REJECT if poor quality
+      │
+      ▼
+Analyze Schema (schema/analyzer.py)
+      │
+      ▼
+Route Analysis (decision_engine/rules.py)
+      │
+      ├─────────┬─────────┬─────────┬────────►
+      │         │         │         │
+      ▼         ▼         ▼         ▼
+  Forecast  Anomaly  Clustering  Analytics
+      │         │         │         │
+      └─────────┴─────────┴─────────┘
+                  │
+                  ▼
+          Generate Visualizations (visualization/plots.py)
+                  │
+                  ▼
+          Generate AI Insights (llm/ollama_client.py)
+                  │
+                  ▼
+          Display Results & Export Options
+                  │
+                  ▼
+          User Downloads Reports
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+
+                        TECHNOLOGY STACK OVERVIEW
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ FRONTEND                                                                     │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ • Streamlit          - Web UI framework                                      │
+│ • Plotly             - Interactive visualizations                            │
+│ • Matplotlib         - Statistical plots                                     │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ DATA PROCESSING                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ • Pandas             - DataFrame manipulation                                │
+│ • NumPy              - Numerical computing                                   │
+│ • OpenPyXL           - Excel file handling                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MACHINE LEARNING                                                             │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ • scikit-learn       - ML algorithms (KMeans, Isolation Forest)              │
+│ • statsmodels        - ARIMA time series models                              │
+│ • scipy              - Statistical functions                                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ AI/LLM INTEGRATION                                                           │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ • Ollama             - Local LLM server (external)                           │
+│ • Requests           - HTTP client for Ollama API                            │
+│ • Custom Client      - Retry logic, health checks, streaming                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ UTILITIES                                                                    │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ • Python Logging     - Application logging                                  │
+│ • python-dotenv      - Environment variable management                       │
+│ • JSON               - Configuration and export                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+
+                         DEPLOYMENT ARCHITECTURE
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          LOCAL MACHINE DEPLOYMENT                            │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+                    ┌────────────────────────────┐
+                    │     User's Computer        │
+                    │                            │
+                    │  ┌──────────────────────┐  │
+                    │  │  Streamlit Server    │  │
+                    │  │  (Port 8501)         │  │
+                    │  │                      │  │
+                    │  │  DataAADHAR App      │  │
+                    │  └──────────┬───────────┘  │
+                    │             │              │
+                    │  ┌──────────▼───────────┐  │
+                    │  │  Ollama Server       │  │
+                    │  │  (Port 11434)        │  │
+                    │  │                      │  │
+                    │  │  LLM Models:         │  │
+                    │  │  • phi               │  │
+                    │  │  • mistral           │  │
+                    │  │  • neural-chat       │  │
+                    │  └──────────────────────┘  │
+                    │                            │
+                    │  ┌──────────────────────┐  │
+                    │  │  File System         │  │
+                    │  │                      │  │
+                    │  │  • data/uploads/     │  │
+                    │  │  • logs/             │  │
+                    │  │  • .env config       │  │
+                    │  └──────────────────────┘  │
+                    │                            │
+                    └────────────────────────────┘
+
+                            ⚠️ NO INTERNET REQUIRED
+                            ✅ ALL DATA STAYS LOCAL
+                            ✅ SECURE & PRIVATE
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+
+                          MODULE DEPENDENCY MAP
+
+
+                            config.py
+                               │
+                ┌──────────────┼──────────────┐
+                │              │              │
+                ▼              ▼              ▼
+         utils/logger.py  exceptions.py  validators.py
+                │              │              │
+                └──────────────┼──────────────┘
+                               │
+                ┌──────────────┼──────────────┐
+                ▼              ▼              ▼
+        ingestion/      schema/         llm/
+         loader.py      analyzer.py     ollama_client.py
+                │              │              │
+                └──────────────┼──────────────┘
+                               │
+                               ▼
+                     decision_engine/
+                          rules.py
+                               │
+                ┌──────────────┼──────────────┐
+                ▼              ▼              ▼
+         ml_models/      ml_models/      ml_models/
+        forecasting.py  anomaly.py    clustering.py
+                │              │              │
+                └──────────────┼──────────────┘
+                               │
+                               ▼
+                      visualization/
+                          plots.py
+                               │
+                               ▼
+                           app.py
+                        (Main Application)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+
+                      KEY ARCHITECTURAL PRINCIPLES
+
+
+✓ MODULARITY        - Each component has single responsibility
+✓ SEPARATION        - Clear boundaries between layers
+✓ CONFIGURABILITY   - Centralized configuration management
+✓ OBSERVABILITY     - Comprehensive logging throughout
+✓ RESILIENCE        - Graceful error handling and fallbacks
+✓ SECURITY          - Local execution, no data transmission
+✓ SCALABILITY       - Optimized for CPU, handles large datasets
+✓ MAINTAINABILITY   - Well-documented, clean code structure
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+
+                          SECURITY ARCHITECTURE
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ DATA SECURITY                                                                │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ ✓ All processing local - no cloud uploads                                   │
+│ ✓ No external API calls (except local Ollama)                               │
+│ ✓ Uploaded files stored locally in data/uploads/                            │
+│ ✓ No telemetry or tracking                                                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ INPUT VALIDATION                                                             │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ ✓ File type validation (CSV, XLSX only)                                     │
+│ ✓ Data quality checks before processing                                     │
+│ ✓ Column type validation                                                    │
+│ ✓ Null value handling                                                       │
+│ ✓ Size limits enforced                                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ ERROR HANDLING                                                               │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ ✓ Custom exception hierarchy                                                │
+│ ✓ Graceful degradation                                                      │
+│ ✓ User-friendly error messages                                              │
+│ ✓ Detailed logging for debugging                                            │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                              END OF DIAGRAM
+═══════════════════════════════════════════════════════════════════════════════
