@@ -1812,3 +1812,411 @@
 2026-01-14 21:08:58,466 - ml_models.clustering - INFO - Hybrid method selected 3 clusters (elbow=3)
 2026-01-14 21:08:58,466 - ml_models.clustering - INFO - Fitting MiniBatch K-Means with 3 clusters (dataset size: 192780)...
 2026-01-14 21:08:58,690 - ml_models.clustering - INFO - [OK] Clustering complete. Cluster sizes: [3202, 8073, 181505]
+2026-01-15 10:17:03,217 - ingestion.loader - INFO - Loading file: clustered_data.csv
+2026-01-15 10:17:03,307 - ingestion.loader - INFO - CSV loaded: 1005 rows, 7 columns
+2026-01-15 10:17:03,307 - ingestion.loader - INFO - Initial data shape: (1005, 7)
+2026-01-15 10:17:03,310 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'demo_age_5_17', 'demo_age_17_', 'cluster']
+2026-01-15 10:17:03,413 - ingestion.loader - INFO - [OK] File loaded successfully: (1005, 7)
+2026-01-15 10:17:03,578 - schema.analyzer - INFO - Starting schema analysis...
+2026-01-15 10:17:03,621 - schema.analyzer - INFO -   [OK] Time column detected: date
+2026-01-15 10:17:03,622 - schema.analyzer - INFO -   [OK] Identified 1 ID columns (excluded from analysis)
+2026-01-15 10:17:03,629 - schema.analyzer - INFO -   [OK] Found 3 numeric columns: ['demo_age_5_17', 'demo_age_17_', 'cluster']...
+2026-01-15 10:17:03,630 - schema.analyzer - INFO -   [OK] Found 2 categorical columns: ['state', 'district']...
+2026-01-15 10:17:03,630 - schema.analyzer - INFO -   [OK] Found 3 geographic columns: ['state', 'district', 'pincode']
+2026-01-15 10:17:03,636 - schema.analyzer - INFO - [OK] Schema analysis complete
+2026-01-15 10:17:04,093 - ml_models.analytics - WARNING - Series too short for trend analysis: 1 points
+2026-01-15 10:17:04,093 - ml_models.analytics - WARNING - Series too short for change point detection: 1 points
+2026-01-15 10:17:04,093 - ml_models.forecasting - INFO - Starting forecast for demo_age_5_17...
+2026-01-15 10:17:04,098 - ml_models.forecasting - INFO - Data aggregated to 2 time points
+2026-01-15 10:17:04,100 - ml_models.forecasting - INFO - Using auto_arima for automatic parameter selection...
+2026-01-15 10:17:04,213 - ml_models.forecasting - ERROR - Forecasting failed for demo_age_5_17: IndexError: too many indices for array: array is 0-dimensional, but 1 were indexed
+2026-01-15 10:17:04,678 - visualization.plots - INFO - [OK] Category comparison: 9 categories
+2026-01-15 10:17:05,321 - ml_models.clustering - INFO - Starting clustering with 3 features...
+2026-01-15 10:17:05,322 - ml_models.clustering - INFO - Dataset has 1005 rows, using full data
+2026-01-15 10:17:05,325 - ml_models.clustering - INFO - Data scaled: sample shape=(1005, 3), full shape=(1005, 3)
+2026-01-15 10:17:05,332 - ml_models.clustering - INFO - Finding optimal clusters (testing 2-10)...
+2026-01-15 10:17:06,872 - ml_models.clustering - INFO - Computing silhouette scores for candidates: [2, 3, 4, 10]
+2026-01-15 10:17:06,967 - ml_models.clustering - INFO - Hybrid method selected 3 clusters (elbow=3)
+2026-01-15 10:17:06,969 - ml_models.clustering - INFO - Fitting K-Means with 3 clusters...
+2026-01-15 10:17:06,975 - ml_models.clustering - INFO - [OK] Clustering complete. Cluster sizes: [863, 116, 26]
+2026-01-15 10:17:07,102 - visualization.plots - INFO - [OK] Cluster distribution: 3 clusters
+2026-01-15 10:17:07,410 - visualization.plots - INFO - [OK] Elbow curve plot created
+2026-01-15 10:17:07,733 - visualization.plots - INFO - [OK] Cluster pie chart: 3 clusters
+2026-01-15 10:17:24,929 - ingestion.loader - INFO - Loading file: Small data 25000.csv
+2026-01-15 10:17:25,119 - ingestion.loader - INFO - CSV loaded: 239809 rows, 7 columns
+2026-01-15 10:17:25,120 - ingestion.loader - INFO - Initial data shape: (239809, 7)
+2026-01-15 10:17:25,120 - ingestion.loader - WARNING - File has 239809 rows, sampling to 200000
+2026-01-15 10:17:25,145 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:17:25,260 - ingestion.loader - INFO - [OK] File loaded successfully: (191775, 7)
+2026-01-15 10:17:25,696 - schema.analyzer - INFO - Starting schema analysis...
+2026-01-15 10:17:25,701 - schema.analyzer - INFO -   [OK] Time column detected: date
+2026-01-15 10:17:25,701 - schema.analyzer - INFO -   [OK] Identified 1 ID columns (excluded from analysis)
+2026-01-15 10:17:25,704 - schema.analyzer - INFO -   [OK] Found 3 numeric columns: ['age_0_5', 'age_5_17', 'age_18_greater']...
+2026-01-15 10:17:25,709 - schema.analyzer - INFO -   [OK] Found 2 categorical columns: ['state', 'district']...
+2026-01-15 10:17:25,710 - schema.analyzer - INFO -   [OK] Found 3 geographic columns: ['state', 'district', 'pincode']
+2026-01-15 10:17:25,791 - schema.analyzer - INFO - [OK] Schema analysis complete
+2026-01-15 10:17:25,898 - ml_models.analytics - INFO - Trend metrics: slope=3064.7408, r²=0.113, growth=802409.1%, direction=Up, strength=Weak
+2026-01-15 10:17:25,899 - ml_models.analytics - INFO - [OK] Detected 3 change points using CUSUM
+2026-01-15 10:17:25,901 - ml_models.forecasting - INFO - Starting forecast for age_0_5...
+2026-01-15 10:17:25,930 - ml_models.forecasting - INFO - Data aggregated to 30 time points
+2026-01-15 10:17:25,936 - ml_models.forecasting - INFO - Using auto_arima for automatic parameter selection...
+2026-01-15 10:17:26,454 - ml_models.forecasting - INFO - Auto ARIMA selected order: (1, 0, 0)
+2026-01-15 10:17:26,454 - ml_models.forecasting - INFO - Generating forecast for 12 periods...
+2026-01-15 10:17:26,466 - ml_models.forecasting - INFO - Irregular time series. Median interval: 1 days 00:00:00
+2026-01-15 10:17:26,503 - ml_models.forecasting - INFO - Forecast dates: 2025-09-18 00:00:00 to 2025-09-29 00:00:00
+2026-01-15 10:17:26,504 - ml_models.forecasting - INFO - Forecast generated successfully. Growth rate: 74.39%
+2026-01-15 10:17:26,605 - visualization.plots - INFO - [OK] Trend plot: age_0_5
+2026-01-15 10:17:26,849 - visualization.plots - INFO - [OK] Forecast plot created
+2026-01-15 10:17:27,105 - visualization.plots - INFO - [OK] Category comparison: 15 categories
+2026-01-15 10:17:29,917 - ml_models.clustering - INFO - Starting clustering with 3 features...
+2026-01-15 10:17:29,927 - ml_models.clustering - INFO - Dataset has 191775 rows, sampling to 50000 for speed
+2026-01-15 10:17:29,946 - ml_models.clustering - INFO - Data scaled: sample shape=(50000, 3), full shape=(191775, 3)
+2026-01-15 10:17:29,946 - ml_models.clustering - INFO - Finding optimal clusters (testing 2-10)...
+2026-01-15 10:17:30,742 - ml_models.clustering - INFO - Computing silhouette scores for candidates: [2, 3, 4, 10]
+2026-01-15 10:17:46,102 - ingestion.loader - INFO - Loading file: Small data 25000.csv
+2026-01-15 10:17:46,411 - ingestion.loader - INFO - CSV loaded: 239809 rows, 7 columns
+2026-01-15 10:17:46,412 - ingestion.loader - INFO - Initial data shape: (239809, 7)
+2026-01-15 10:17:46,414 - ingestion.loader - WARNING - File has 239809 rows, sampling to 200000
+2026-01-15 10:17:46,481 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:17:46,661 - ingestion.loader - INFO - [OK] File loaded successfully: (191775, 7)
+2026-01-15 10:17:47,680 - schema.analyzer - INFO - Starting schema analysis...
+2026-01-15 10:17:47,694 - schema.analyzer - INFO -   [OK] Time column detected: date
+2026-01-15 10:17:47,699 - schema.analyzer - INFO -   [OK] Identified 1 ID columns (excluded from analysis)
+2026-01-15 10:17:47,704 - schema.analyzer - INFO -   [OK] Found 3 numeric columns: ['age_0_5', 'age_5_17', 'age_18_greater']...
+2026-01-15 10:17:47,717 - schema.analyzer - INFO -   [OK] Found 2 categorical columns: ['state', 'district']...
+2026-01-15 10:17:47,717 - schema.analyzer - INFO -   [OK] Found 3 geographic columns: ['state', 'district', 'pincode']
+2026-01-15 10:17:47,839 - schema.analyzer - INFO - [OK] Schema analysis complete
+2026-01-15 10:17:47,900 - ml_models.analytics - INFO - Trend metrics: slope=3064.7408, r²=0.113, growth=802409.1%, direction=Up, strength=Weak
+2026-01-15 10:17:47,902 - ml_models.analytics - INFO - [OK] Detected 3 change points using CUSUM
+2026-01-15 10:17:47,908 - ml_models.forecasting - INFO - Starting forecast for age_0_5...
+2026-01-15 10:17:47,955 - ml_models.forecasting - INFO - Data aggregated to 30 time points
+2026-01-15 10:17:47,967 - ml_models.forecasting - INFO - Using auto_arima for automatic parameter selection...
+2026-01-15 10:17:48,265 - ml_models.forecasting - INFO - Auto ARIMA selected order: (1, 0, 0)
+2026-01-15 10:17:48,265 - ml_models.forecasting - INFO - Generating forecast for 12 periods...
+2026-01-15 10:17:48,265 - ml_models.forecasting - INFO - Irregular time series. Median interval: 1 days 00:00:00
+2026-01-15 10:17:48,276 - ml_models.forecasting - INFO - Forecast dates: 2025-09-18 00:00:00 to 2025-09-29 00:00:00
+2026-01-15 10:17:48,276 - ml_models.forecasting - INFO - Forecast generated successfully. Growth rate: 74.39%
+2026-01-15 10:17:48,388 - visualization.plots - INFO - [OK] Trend plot: age_0_5
+2026-01-15 10:17:48,673 - visualization.plots - INFO - [OK] Forecast plot created
+2026-01-15 10:17:49,025 - visualization.plots - INFO - [OK] Category comparison: 15 categories
+2026-01-15 10:19:59,398 - ml_models.clustering - INFO - Hybrid method selected 3 clusters (elbow=3)
+2026-01-15 10:19:59,399 - ml_models.clustering - INFO - Fitting MiniBatch K-Means with 3 clusters (dataset size: 191775)...
+2026-01-15 10:19:59,449 - ml_models.clustering - INFO - [OK] Clustering complete. Cluster sizes: [5374, 20043, 166358]
+2026-01-15 10:21:53,415 - ingestion.loader - INFO - Loading file: Small data 25000.csv
+2026-01-15 10:21:53,604 - ingestion.loader - INFO - CSV loaded: 239809 rows, 7 columns
+2026-01-15 10:21:53,604 - ingestion.loader - INFO - Initial data shape: (239809, 7)
+2026-01-15 10:21:53,604 - ingestion.loader - WARNING - File has 239809 rows, sampling to 200000
+2026-01-15 10:21:53,728 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:21:53,934 - ingestion.loader - INFO - [OK] File loaded successfully: (191775, 7)
+2026-01-15 10:21:54,678 - schema.analyzer - INFO - Starting schema analysis...
+2026-01-15 10:21:54,689 - schema.analyzer - INFO -   [OK] Time column detected: date
+2026-01-15 10:21:54,689 - schema.analyzer - INFO -   [OK] Identified 1 ID columns (excluded from analysis)
+2026-01-15 10:21:54,696 - schema.analyzer - INFO -   [OK] Found 3 numeric columns: ['age_0_5', 'age_5_17', 'age_18_greater']...
+2026-01-15 10:21:54,705 - schema.analyzer - INFO -   [OK] Found 2 categorical columns: ['state', 'district']...
+2026-01-15 10:21:54,707 - schema.analyzer - INFO -   [OK] Found 3 geographic columns: ['state', 'district', 'pincode']
+2026-01-15 10:21:54,835 - schema.analyzer - INFO - [OK] Schema analysis complete
+2026-01-15 10:21:54,884 - ml_models.analytics - INFO - Trend metrics: slope=3064.7408, r²=0.113, growth=802409.1%, direction=Up, strength=Weak
+2026-01-15 10:21:54,885 - ml_models.analytics - INFO - [OK] Detected 3 change points using CUSUM
+2026-01-15 10:21:54,892 - ml_models.forecasting - INFO - Starting forecast for age_0_5...
+2026-01-15 10:21:54,949 - ml_models.forecasting - INFO - Data aggregated to 30 time points
+2026-01-15 10:21:54,951 - ml_models.forecasting - INFO - Using auto_arima for automatic parameter selection...
+2026-01-15 10:21:55,349 - ml_models.forecasting - INFO - Auto ARIMA selected order: (1, 0, 0)
+2026-01-15 10:21:55,350 - ml_models.forecasting - INFO - Generating forecast for 12 periods...
+2026-01-15 10:21:55,351 - ml_models.forecasting - INFO - Irregular time series. Median interval: 1 days 00:00:00
+2026-01-15 10:21:55,355 - ml_models.forecasting - INFO - Forecast dates: 2025-09-18 00:00:00 to 2025-09-29 00:00:00
+2026-01-15 10:21:55,356 - ml_models.forecasting - INFO - Forecast generated successfully. Growth rate: 74.39%, Trend: Upward
+2026-01-15 10:21:55,462 - visualization.plots - INFO - [OK] Trend plot: age_0_5
+2026-01-15 10:21:56,250 - visualization.plots - INFO - [OK] Forecast plot created
+2026-01-15 10:21:56,626 - visualization.plots - INFO - [OK] Category comparison: 15 categories
+2026-01-15 10:22:17,607 - ingestion.loader - INFO - Loading file: api_data_aadhar_enrolment_1000000_1006029.csv
+2026-01-15 10:22:17,620 - ingestion.loader - INFO - CSV loaded: 6029 rows, 7 columns
+2026-01-15 10:22:17,620 - ingestion.loader - INFO - Initial data shape: (6029, 7)
+2026-01-15 10:22:17,625 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:22:17,639 - ingestion.loader - INFO - [OK] File loaded successfully: (6029, 7)
+2026-01-15 10:22:17,639 - ingestion.loader - INFO - Loading file: api_data_aadhar_enrolment_500000_1000000.csv
+2026-01-15 10:22:18,243 - ingestion.loader - INFO - CSV loaded: 500000 rows, 7 columns
+2026-01-15 10:22:18,243 - ingestion.loader - INFO - Initial data shape: (500000, 7)
+2026-01-15 10:22:18,243 - ingestion.loader - WARNING - File has 500000 rows, sampling to 200000
+2026-01-15 10:22:18,361 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:22:18,504 - ingestion.loader - INFO - Removed 2566 duplicate rows
+2026-01-15 10:22:18,512 - ingestion.loader - INFO - [OK] File loaded successfully: (197434, 7)
+2026-01-15 10:22:18,514 - ingestion.loader - INFO - Loading file: api_data_aadhar_enrolment_0_500000.csv
+2026-01-15 10:22:18,942 - ingestion.loader - INFO - CSV loaded: 500000 rows, 7 columns
+2026-01-15 10:22:18,942 - ingestion.loader - INFO - Initial data shape: (500000, 7)
+2026-01-15 10:22:18,946 - ingestion.loader - WARNING - File has 500000 rows, sampling to 200000
+2026-01-15 10:22:18,997 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:22:19,097 - ingestion.loader - INFO - Removed 967 duplicate rows
+2026-01-15 10:22:19,100 - ingestion.loader - INFO - [OK] File loaded successfully: (199033, 7)
+2026-01-15 10:22:20,570 - schema.analyzer - INFO - Starting schema analysis...
+2026-01-15 10:22:20,591 - schema.analyzer - INFO -   [OK] Time column detected: date
+2026-01-15 10:22:20,592 - schema.analyzer - INFO -   [OK] Identified 1 ID columns (excluded from analysis)
+2026-01-15 10:22:20,602 - schema.analyzer - INFO -   [OK] Found 3 numeric columns: ['age_0_5', 'age_5_17', 'age_18_greater']...
+2026-01-15 10:22:20,619 - schema.analyzer - INFO -   [OK] Found 2 categorical columns: ['state', 'district']...
+2026-01-15 10:22:20,620 - schema.analyzer - INFO -   [OK] Found 3 geographic columns: ['state', 'district', 'pincode']
+2026-01-15 10:22:20,889 - schema.analyzer - INFO - [OK] Schema analysis complete
+2026-01-15 10:22:20,981 - ml_models.analytics - INFO - Trend metrics: slope=1595.1394, r²=0.211, growth=516936.4%, direction=Up, strength=Weak
+2026-01-15 10:22:20,987 - ml_models.analytics - INFO - [OK] Detected 10 change points using CUSUM
+2026-01-15 10:22:21,000 - ml_models.forecasting - INFO - Starting forecast for age_0_5...
+2026-01-15 10:22:21,087 - ml_models.forecasting - INFO - Data aggregated to 91 time points
+2026-01-15 10:22:21,091 - ml_models.forecasting - INFO - Using auto_arima for automatic parameter selection...
+2026-01-15 10:22:21,579 - ml_models.forecasting - INFO - Auto ARIMA selected order: (2, 0, 0)
+2026-01-15 10:22:21,580 - ml_models.forecasting - INFO - Generating forecast for 12 periods...
+2026-01-15 10:22:21,582 - ml_models.forecasting - INFO - Irregular time series. Median interval: 1 days 00:00:00
+2026-01-15 10:22:21,586 - ml_models.forecasting - INFO - Forecast dates: 2026-01-01 00:00:00 to 2026-01-12 00:00:00
+2026-01-15 10:22:21,587 - ml_models.forecasting - INFO - Forecast generated successfully. Growth rate: -56.79%, Trend: Downward
+2026-01-15 10:22:21,754 - visualization.plots - INFO - [OK] Trend plot: age_0_5
+2026-01-15 10:22:22,097 - visualization.plots - INFO - [OK] Forecast plot created
+2026-01-15 10:22:22,907 - visualization.plots - INFO - [OK] Category comparison: 15 categories
+2026-01-15 10:22:29,914 - ml_models.clustering - INFO - Starting clustering with 3 features...
+2026-01-15 10:22:29,947 - ml_models.clustering - INFO - Dataset has 402496 rows, sampling to 50000 for speed
+2026-01-15 10:22:29,995 - ml_models.clustering - INFO - Data scaled: sample shape=(50000, 3), full shape=(402496, 3)
+2026-01-15 10:22:29,997 - ml_models.clustering - INFO - Finding optimal clusters (testing 2-10)...
+2026-01-15 10:22:32,055 - ml_models.clustering - INFO - Computing silhouette scores for candidates: [2, 3, 4, 10]
+2026-01-15 10:26:21,094 - ml_models.clustering - INFO - Hybrid method selected 3 clusters (elbow=3)
+2026-01-15 10:26:21,096 - ml_models.clustering - INFO - Fitting MiniBatch K-Means with 3 clusters (dataset size: 402496)...
+2026-01-15 10:26:21,174 - ml_models.clustering - INFO - [OK] Clustering complete. Cluster sizes: [42336, 80475, 279685]
+2026-01-15 10:29:50,816 - ingestion.loader - INFO - Loading file: api_data_aadhar_enrolment_1000000_1006029.csv
+2026-01-15 10:29:50,850 - ingestion.loader - INFO - CSV loaded: 6029 rows, 7 columns
+2026-01-15 10:29:50,961 - ingestion.loader - INFO - Initial data shape: (6029, 7)
+2026-01-15 10:29:51,039 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:29:51,094 - ingestion.loader - INFO - [OK] File loaded successfully: (6029, 7)
+2026-01-15 10:29:51,102 - ingestion.loader - INFO - Loading file: api_data_aadhar_enrolment_500000_1000000.csv
+2026-01-15 10:29:52,019 - ingestion.loader - INFO - CSV loaded: 500000 rows, 7 columns
+2026-01-15 10:29:52,064 - ingestion.loader - INFO - Initial data shape: (500000, 7)
+2026-01-15 10:29:52,067 - ingestion.loader - WARNING - File has 500000 rows, sampling to 200000
+2026-01-15 10:29:52,418 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:29:52,690 - ingestion.loader - INFO - Removed 2566 duplicate rows
+2026-01-15 10:29:52,698 - ingestion.loader - INFO - [OK] File loaded successfully: (197434, 7)
+2026-01-15 10:29:52,700 - ingestion.loader - INFO - Loading file: api_data_aadhar_enrolment_0_500000.csv
+2026-01-15 10:29:53,262 - ingestion.loader - INFO - CSV loaded: 500000 rows, 7 columns
+2026-01-15 10:29:53,263 - ingestion.loader - INFO - Initial data shape: (500000, 7)
+2026-01-15 10:29:53,264 - ingestion.loader - WARNING - File has 500000 rows, sampling to 200000
+2026-01-15 10:29:53,340 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:29:53,499 - ingestion.loader - INFO - Removed 967 duplicate rows
+2026-01-15 10:29:53,505 - ingestion.loader - INFO - [OK] File loaded successfully: (199033, 7)
+2026-01-15 10:29:55,684 - schema.analyzer - INFO - Starting schema analysis...
+2026-01-15 10:29:55,750 - schema.analyzer - INFO -   [OK] Time column detected: date
+2026-01-15 10:29:55,752 - schema.analyzer - INFO -   [OK] Identified 1 ID columns (excluded from analysis)
+2026-01-15 10:29:55,770 - schema.analyzer - INFO -   [OK] Found 3 numeric columns: ['age_0_5', 'age_5_17', 'age_18_greater']...
+2026-01-15 10:29:55,796 - schema.analyzer - INFO -   [OK] Found 2 categorical columns: ['state', 'district']...
+2026-01-15 10:29:55,797 - schema.analyzer - INFO -   [OK] Found 3 geographic columns: ['state', 'district', 'pincode']
+2026-01-15 10:29:56,065 - schema.analyzer - INFO - [OK] Schema analysis complete
+2026-01-15 10:29:56,162 - ml_models.analytics - INFO - Trend metrics: slope=1595.1394, r²=0.211, growth=516936.4%, direction=Up, strength=Weak
+2026-01-15 10:29:56,164 - ml_models.analytics - INFO - [OK] Detected 10 change points using CUSUM
+2026-01-15 10:29:56,168 - ml_models.forecasting - INFO - Starting forecast for age_0_5...
+2026-01-15 10:29:56,241 - ml_models.forecasting - INFO - Data aggregated to 91 time points
+2026-01-15 10:29:56,248 - ml_models.forecasting - INFO - Using auto_arima for automatic parameter selection...
+2026-01-15 10:29:56,969 - ml_models.forecasting - INFO - Auto ARIMA selected order: (2, 0, 0)
+2026-01-15 10:29:56,970 - ml_models.forecasting - INFO - Generating forecast for 12 periods...
+2026-01-15 10:29:56,972 - ml_models.forecasting - INFO - Irregular time series. Median interval: 1 days 00:00:00
+2026-01-15 10:29:56,993 - ml_models.forecasting - INFO - Forecast dates: 2026-01-01 00:00:00 to 2026-01-12 00:00:00
+2026-01-15 10:29:56,997 - ml_models.forecasting - INFO - Forecast generated successfully. Growth rate: -56.79%, Trend: Downward
+2026-01-15 10:29:57,300 - visualization.plots - INFO - [OK] Trend plot: age_0_5
+2026-01-15 10:29:57,844 - visualization.plots - INFO - [OK] Forecast plot created
+2026-01-15 10:29:58,736 - visualization.plots - INFO - [OK] Multi-metric plot: 2 metrics
+2026-01-15 10:34:45,909 - ingestion.loader - INFO - Loading file: api_data_aadhar_enrolment_1000000_1006029.csv
+2026-01-15 10:34:45,924 - ingestion.loader - INFO - CSV loaded: 6029 rows, 7 columns
+2026-01-15 10:34:45,926 - ingestion.loader - INFO - Initial data shape: (6029, 7)
+2026-01-15 10:34:45,930 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:34:45,943 - ingestion.loader - INFO - [OK] File loaded successfully: (6029, 7)
+2026-01-15 10:34:46,036 - schema.analyzer - INFO - Starting schema analysis...
+2026-01-15 10:34:46,040 - schema.analyzer - INFO -   [OK] Time column detected: date
+2026-01-15 10:34:46,042 - schema.analyzer - INFO -   [OK] Identified 1 ID columns (excluded from analysis)
+2026-01-15 10:34:46,045 - schema.analyzer - INFO -   [OK] Found 3 numeric columns: ['age_0_5', 'age_5_17', 'age_18_greater']...
+2026-01-15 10:34:46,048 - schema.analyzer - INFO -   [OK] Found 2 categorical columns: ['state', 'district']...
+2026-01-15 10:34:46,048 - schema.analyzer - INFO -   [OK] Found 3 geographic columns: ['state', 'district', 'pincode']
+2026-01-15 10:34:46,055 - schema.analyzer - INFO - [OK] Schema analysis complete
+2026-01-15 10:34:46,086 - ml_models.analytics - WARNING - Series too short for trend analysis: 1 points
+2026-01-15 10:34:46,087 - ml_models.analytics - WARNING - Series too short for change point detection: 1 points
+2026-01-15 10:34:46,087 - ml_models.forecasting - INFO - Starting forecast for age_0_5...
+2026-01-15 10:34:46,104 - ml_models.forecasting - INFO - Data aggregated to 1 time points
+2026-01-15 10:34:46,106 - ml_models.forecasting - INFO - Using auto_arima for automatic parameter selection...
+2026-01-15 10:34:46,117 - ml_models.forecasting - INFO - Auto ARIMA selected order: (0, 0, 0)
+2026-01-15 10:34:46,118 - ml_models.forecasting - INFO - Generating forecast for 8 periods...
+2026-01-15 10:34:46,131 - ml_models.forecasting - INFO - Forecast dates: 2026-01-30 00:00:00 to 2026-08-28 00:00:00
+2026-01-15 10:34:46,132 - ml_models.forecasting - INFO - Forecast generated successfully. Growth rate: -100.00%, Trend: Stable
+2026-01-15 10:34:46,281 - visualization.plots - INFO - [OK] Trend plot: age_0_5
+2026-01-15 10:34:46,619 - visualization.plots - INFO - [OK] Forecast plot created
+2026-01-15 10:34:47,579 - visualization.plots - INFO - [OK] Category comparison: 15 categories
+2026-01-15 10:34:48,263 - ml_models.clustering - INFO - Starting clustering with 3 features...
+2026-01-15 10:34:48,266 - ml_models.clustering - INFO - Dataset has 6029 rows, using full data
+2026-01-15 10:34:48,268 - ml_models.clustering - INFO - Data scaled: sample shape=(6029, 3), full shape=(6029, 3)
+2026-01-15 10:34:48,268 - ml_models.clustering - INFO - Finding optimal clusters (testing 2-10)...
+2026-01-15 10:34:48,551 - ml_models.clustering - INFO - Computing silhouette scores for candidates: [2, 3, 4, 10]
+2026-01-15 10:34:52,558 - ml_models.clustering - INFO - Hybrid method selected 3 clusters (elbow=3)
+2026-01-15 10:34:52,560 - ml_models.clustering - INFO - Fitting K-Means with 3 clusters...
+2026-01-15 10:34:52,582 - ml_models.clustering - INFO - [OK] Clustering complete. Cluster sizes: [5464, 470, 95]
+2026-01-15 10:34:53,677 - visualization.plots - INFO - [OK] Cluster distribution: 3 clusters
+2026-01-15 10:34:53,894 - visualization.plots - INFO - [OK] Elbow curve plot created
+2026-01-15 10:34:54,137 - visualization.plots - INFO - [OK] Cluster pie chart: 3 clusters
+2026-01-15 10:35:00,010 - ingestion.loader - INFO - Loading file: api_data_aadhar_enrolment_1000000_1006029.csv
+2026-01-15 10:35:00,057 - ingestion.loader - INFO - CSV loaded: 6029 rows, 7 columns
+2026-01-15 10:35:00,150 - ingestion.loader - INFO - Initial data shape: (6029, 7)
+2026-01-15 10:35:00,212 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:35:00,244 - ingestion.loader - INFO - [OK] File loaded successfully: (6029, 7)
+2026-01-15 10:35:00,397 - schema.analyzer - INFO - Starting schema analysis...
+2026-01-15 10:35:00,401 - schema.analyzer - INFO -   [OK] Time column detected: date
+2026-01-15 10:35:00,401 - schema.analyzer - INFO -   [OK] Identified 1 ID columns (excluded from analysis)
+2026-01-15 10:35:00,401 - schema.analyzer - INFO -   [OK] Found 3 numeric columns: ['age_0_5', 'age_5_17', 'age_18_greater']...
+2026-01-15 10:35:00,404 - schema.analyzer - INFO -   [OK] Found 2 categorical columns: ['state', 'district']...
+2026-01-15 10:35:00,404 - schema.analyzer - INFO -   [OK] Found 3 geographic columns: ['state', 'district', 'pincode']
+2026-01-15 10:35:00,404 - schema.analyzer - INFO - [OK] Schema analysis complete
+2026-01-15 10:35:00,514 - ml_models.analytics - WARNING - Series too short for trend analysis: 1 points
+2026-01-15 10:35:00,515 - ml_models.analytics - WARNING - Series too short for change point detection: 1 points
+2026-01-15 10:35:00,517 - ml_models.forecasting - INFO - Starting forecast for age_0_5...
+2026-01-15 10:35:00,530 - ml_models.forecasting - INFO - Data aggregated to 1 time points
+2026-01-15 10:35:00,534 - ml_models.forecasting - INFO - Using auto_arima for automatic parameter selection...
+2026-01-15 10:35:00,546 - ml_models.forecasting - INFO - Auto ARIMA selected order: (0, 0, 0)
+2026-01-15 10:35:00,548 - ml_models.forecasting - INFO - Generating forecast for 12 periods...
+2026-01-15 10:35:00,569 - ml_models.forecasting - INFO - Forecast dates: 2026-01-30 00:00:00 to 2026-12-26 00:00:00
+2026-01-15 10:35:00,570 - ml_models.forecasting - INFO - Forecast generated successfully. Growth rate: -100.00%, Trend: Stable
+2026-01-15 10:35:00,697 - visualization.plots - INFO - [OK] Trend plot: age_0_5
+2026-01-15 10:35:01,165 - visualization.plots - INFO - [OK] Forecast plot created
+2026-01-15 10:35:01,912 - visualization.plots - INFO - [OK] Category comparison: 15 categories
+2026-01-15 10:35:02,860 - visualization.plots - INFO - [OK] Cluster distribution: 3 clusters
+2026-01-15 10:35:03,028 - visualization.plots - INFO - [OK] Elbow curve plot created
+2026-01-15 10:35:03,322 - visualization.plots - INFO - [OK] Cluster pie chart: 3 clusters
+2026-01-15 10:35:17,395 - ingestion.loader - INFO - Loading file: api_data_aadhar_enrolment_1000000_1006029.csv
+2026-01-15 10:35:17,410 - ingestion.loader - INFO - CSV loaded: 6029 rows, 7 columns
+2026-01-15 10:35:17,411 - ingestion.loader - INFO - Initial data shape: (6029, 7)
+2026-01-15 10:35:17,415 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:35:17,422 - ingestion.loader - INFO - [OK] File loaded successfully: (6029, 7)
+2026-01-15 10:35:17,508 - schema.analyzer - INFO - Starting schema analysis...
+2026-01-15 10:35:17,516 - schema.analyzer - INFO -   [OK] Time column detected: date
+2026-01-15 10:35:17,519 - schema.analyzer - INFO -   [OK] Identified 1 ID columns (excluded from analysis)
+2026-01-15 10:35:17,520 - schema.analyzer - INFO -   [OK] Found 3 numeric columns: ['age_0_5', 'age_5_17', 'age_18_greater']...
+2026-01-15 10:35:17,521 - schema.analyzer - INFO -   [OK] Found 2 categorical columns: ['state', 'district']...
+2026-01-15 10:35:17,522 - schema.analyzer - INFO -   [OK] Found 3 geographic columns: ['state', 'district', 'pincode']
+2026-01-15 10:35:17,529 - schema.analyzer - INFO - [OK] Schema analysis complete
+2026-01-15 10:35:17,553 - ml_models.analytics - WARNING - Series too short for trend analysis: 1 points
+2026-01-15 10:35:17,553 - ml_models.analytics - WARNING - Series too short for change point detection: 1 points
+2026-01-15 10:35:17,554 - ml_models.forecasting - INFO - Starting forecast for age_0_5...
+2026-01-15 10:35:17,569 - ml_models.forecasting - INFO - Data aggregated to 1 time points
+2026-01-15 10:35:17,648 - ml_models.forecasting - INFO - Using auto_arima for automatic parameter selection...
+2026-01-15 10:35:17,664 - ml_models.forecasting - INFO - Auto ARIMA selected order: (0, 0, 0)
+2026-01-15 10:35:17,664 - ml_models.forecasting - INFO - Generating forecast for 36 periods...
+2026-01-15 10:35:17,692 - ml_models.forecasting - INFO - Forecast dates: 2026-01-30 00:00:00 to 2028-12-15 00:00:00
+2026-01-15 10:35:17,695 - ml_models.forecasting - INFO - Forecast generated successfully. Growth rate: -100.00%, Trend: Stable
+2026-01-15 10:35:17,812 - visualization.plots - INFO - [OK] Trend plot: age_0_5
+2026-01-15 10:35:18,154 - visualization.plots - INFO - [OK] Forecast plot created
+2026-01-15 10:35:19,046 - visualization.plots - INFO - [OK] Category comparison: 15 categories
+2026-01-15 10:35:19,614 - visualization.plots - INFO - [OK] Cluster distribution: 3 clusters
+2026-01-15 10:35:19,901 - visualization.plots - INFO - [OK] Elbow curve plot created
+2026-01-15 10:35:20,143 - visualization.plots - INFO - [OK] Cluster pie chart: 3 clusters
+2026-01-15 10:35:27,733 - ingestion.loader - INFO - Loading file: api_data_aadhar_enrolment_1000000_1006029.csv
+2026-01-15 10:35:27,745 - ingestion.loader - INFO - CSV loaded: 6029 rows, 7 columns
+2026-01-15 10:35:27,746 - ingestion.loader - INFO - Initial data shape: (6029, 7)
+2026-01-15 10:35:27,747 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:35:27,759 - ingestion.loader - INFO - [OK] File loaded successfully: (6029, 7)
+2026-01-15 10:35:27,761 - ingestion.loader - INFO - Loading file: api_data_aadhar_enrolment_500000_1000000.csv
+2026-01-15 10:35:28,546 - ingestion.loader - INFO - CSV loaded: 500000 rows, 7 columns
+2026-01-15 10:35:28,546 - ingestion.loader - INFO - Initial data shape: (500000, 7)
+2026-01-15 10:35:28,547 - ingestion.loader - WARNING - File has 500000 rows, sampling to 200000
+2026-01-15 10:35:28,631 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:35:28,784 - ingestion.loader - INFO - Removed 2566 duplicate rows
+2026-01-15 10:35:28,788 - ingestion.loader - INFO - [OK] File loaded successfully: (197434, 7)
+2026-01-15 10:35:28,790 - ingestion.loader - INFO - Loading file: api_data_aadhar_enrolment_0_500000.csv
+2026-01-15 10:35:29,371 - ingestion.loader - INFO - CSV loaded: 500000 rows, 7 columns
+2026-01-15 10:35:29,372 - ingestion.loader - INFO - Initial data shape: (500000, 7)
+2026-01-15 10:35:29,372 - ingestion.loader - WARNING - File has 500000 rows, sampling to 200000
+2026-01-15 10:35:29,453 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:35:29,587 - ingestion.loader - INFO - Removed 967 duplicate rows
+2026-01-15 10:35:29,590 - ingestion.loader - INFO - [OK] File loaded successfully: (199033, 7)
+2026-01-15 10:35:30,922 - schema.analyzer - INFO - Starting schema analysis...
+2026-01-15 10:35:30,936 - schema.analyzer - INFO -   [OK] Time column detected: date
+2026-01-15 10:35:30,936 - schema.analyzer - INFO -   [OK] Identified 1 ID columns (excluded from analysis)
+2026-01-15 10:35:30,946 - schema.analyzer - INFO -   [OK] Found 3 numeric columns: ['age_0_5', 'age_5_17', 'age_18_greater']...
+2026-01-15 10:35:30,957 - schema.analyzer - INFO -   [OK] Found 2 categorical columns: ['state', 'district']...
+2026-01-15 10:35:30,961 - schema.analyzer - INFO -   [OK] Found 3 geographic columns: ['state', 'district', 'pincode']
+2026-01-15 10:35:31,165 - schema.analyzer - INFO - [OK] Schema analysis complete
+2026-01-15 10:35:31,232 - ml_models.analytics - INFO - Trend metrics: slope=1595.1394, r²=0.211, growth=516936.4%, direction=Up, strength=Weak
+2026-01-15 10:35:31,233 - ml_models.analytics - INFO - [OK] Detected 10 change points using CUSUM
+2026-01-15 10:35:31,237 - ml_models.forecasting - INFO - Starting forecast for age_0_5...
+2026-01-15 10:35:31,282 - ml_models.forecasting - INFO - Data aggregated to 91 time points
+2026-01-15 10:35:31,284 - ml_models.forecasting - INFO - Using auto_arima for automatic parameter selection...
+2026-01-15 10:35:31,744 - ml_models.forecasting - INFO - Auto ARIMA selected order: (2, 0, 0)
+2026-01-15 10:35:31,744 - ml_models.forecasting - INFO - Generating forecast for 8 periods...
+2026-01-15 10:35:31,746 - ml_models.forecasting - INFO - Irregular time series. Median interval: 1 days 00:00:00
+2026-01-15 10:35:31,751 - ml_models.forecasting - INFO - Forecast dates: 2026-01-01 00:00:00 to 2026-01-08 00:00:00
+2026-01-15 10:35:31,752 - ml_models.forecasting - INFO - Forecast generated successfully. Growth rate: -56.56%, Trend: Downward
+2026-01-15 10:35:31,905 - visualization.plots - INFO - [OK] Trend plot: age_0_5
+2026-01-15 10:35:32,287 - visualization.plots - INFO - [OK] Forecast plot created
+2026-01-15 10:35:33,251 - visualization.plots - INFO - [OK] Category comparison: 15 categories
+2026-01-15 10:35:38,377 - ingestion.loader - INFO - Loading file: api_data_aadhar_enrolment_1000000_1006029.csv
+2026-01-15 10:35:38,777 - ingestion.loader - INFO - CSV loaded: 6029 rows, 7 columns
+2026-01-15 10:35:38,816 - ingestion.loader - INFO - Initial data shape: (6029, 7)
+2026-01-15 10:35:38,940 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:35:39,658 - ingestion.loader - INFO - [OK] File loaded successfully: (6029, 7)
+2026-01-15 10:35:39,693 - ingestion.loader - INFO - Loading file: api_data_aadhar_enrolment_500000_1000000.csv
+2026-01-15 10:35:40,906 - ingestion.loader - INFO - CSV loaded: 500000 rows, 7 columns
+2026-01-15 10:35:40,906 - ingestion.loader - INFO - Initial data shape: (500000, 7)
+2026-01-15 10:35:40,906 - ingestion.loader - WARNING - File has 500000 rows, sampling to 200000
+2026-01-15 10:35:40,946 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:35:41,057 - ingestion.loader - INFO - Removed 2566 duplicate rows
+2026-01-15 10:35:41,062 - ingestion.loader - INFO - [OK] File loaded successfully: (197434, 7)
+2026-01-15 10:35:41,063 - ingestion.loader - INFO - Loading file: api_data_aadhar_enrolment_0_500000.csv
+2026-01-15 10:35:41,732 - ingestion.loader - INFO - CSV loaded: 500000 rows, 7 columns
+2026-01-15 10:35:41,732 - ingestion.loader - INFO - Initial data shape: (500000, 7)
+2026-01-15 10:35:41,732 - ingestion.loader - WARNING - File has 500000 rows, sampling to 200000
+2026-01-15 10:35:41,795 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:35:41,937 - ingestion.loader - INFO - Removed 967 duplicate rows
+2026-01-15 10:35:41,942 - ingestion.loader - INFO - [OK] File loaded successfully: (199033, 7)
+2026-01-15 10:35:43,209 - schema.analyzer - INFO - Starting schema analysis...
+2026-01-15 10:35:43,222 - schema.analyzer - INFO -   [OK] Time column detected: date
+2026-01-15 10:35:43,226 - schema.analyzer - INFO -   [OK] Identified 1 ID columns (excluded from analysis)
+2026-01-15 10:35:43,236 - schema.analyzer - INFO -   [OK] Found 3 numeric columns: ['age_0_5', 'age_5_17', 'age_18_greater']...
+2026-01-15 10:35:43,244 - schema.analyzer - INFO -   [OK] Found 2 categorical columns: ['state', 'district']...
+2026-01-15 10:35:43,246 - schema.analyzer - INFO -   [OK] Found 3 geographic columns: ['state', 'district', 'pincode']
+2026-01-15 10:35:43,398 - schema.analyzer - INFO - [OK] Schema analysis complete
+2026-01-15 10:35:43,450 - ml_models.analytics - INFO - Trend metrics: slope=1595.1394, r²=0.211, growth=516936.4%, direction=Up, strength=Weak
+2026-01-15 10:35:43,450 - ml_models.analytics - INFO - [OK] Detected 10 change points using CUSUM
+2026-01-15 10:35:43,453 - ml_models.forecasting - INFO - Starting forecast for age_0_5...
+2026-01-15 10:35:43,497 - ml_models.forecasting - INFO - Data aggregated to 91 time points
+2026-01-15 10:35:43,501 - ml_models.forecasting - INFO - Using auto_arima for automatic parameter selection...
+2026-01-15 10:35:44,139 - ml_models.forecasting - INFO - Auto ARIMA selected order: (2, 0, 0)
+2026-01-15 10:35:44,139 - ml_models.forecasting - INFO - Generating forecast for 26 periods...
+2026-01-15 10:35:44,139 - ml_models.forecasting - INFO - Irregular time series. Median interval: 1 days 00:00:00
+2026-01-15 10:35:44,145 - ml_models.forecasting - INFO - Forecast dates: 2026-01-01 00:00:00 to 2026-01-26 00:00:00
+2026-01-15 10:35:44,146 - ml_models.forecasting - INFO - Forecast generated successfully. Growth rate: -56.81%, Trend: Downward
+2026-01-15 10:35:44,300 - visualization.plots - INFO - [OK] Trend plot: age_0_5
+2026-01-15 10:35:44,899 - visualization.plots - INFO - [OK] Forecast plot created
+2026-01-15 10:35:45,555 - visualization.plots - INFO - [OK] Category comparison: 15 categories
+2026-01-15 10:35:47,727 - ingestion.loader - INFO - Loading file: api_data_aadhar_enrolment_1000000_1006029.csv
+2026-01-15 10:35:47,739 - ingestion.loader - INFO - CSV loaded: 6029 rows, 7 columns
+2026-01-15 10:35:47,740 - ingestion.loader - INFO - Initial data shape: (6029, 7)
+2026-01-15 10:35:47,742 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:35:47,757 - ingestion.loader - INFO - [OK] File loaded successfully: (6029, 7)
+2026-01-15 10:35:47,762 - ingestion.loader - INFO - Loading file: api_data_aadhar_enrolment_500000_1000000.csv
+2026-01-15 10:35:48,328 - ingestion.loader - INFO - CSV loaded: 500000 rows, 7 columns
+2026-01-15 10:35:48,333 - ingestion.loader - INFO - Initial data shape: (500000, 7)
+2026-01-15 10:35:48,334 - ingestion.loader - WARNING - File has 500000 rows, sampling to 200000
+2026-01-15 10:35:48,417 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:35:48,565 - ingestion.loader - INFO - Removed 2566 duplicate rows
+2026-01-15 10:35:48,581 - ingestion.loader - INFO - [OK] File loaded successfully: (197434, 7)
+2026-01-15 10:35:48,585 - ingestion.loader - INFO - Loading file: api_data_aadhar_enrolment_0_500000.csv
+2026-01-15 10:35:49,506 - ingestion.loader - INFO - CSV loaded: 500000 rows, 7 columns
+2026-01-15 10:35:49,506 - ingestion.loader - INFO - Initial data shape: (500000, 7)
+2026-01-15 10:35:49,506 - ingestion.loader - WARNING - File has 500000 rows, sampling to 200000
+2026-01-15 10:35:49,577 - utils.validators - INFO - Sanitized column names: ['date', 'state', 'district', 'pincode', 'age_0_5', 'age_5_17', 'age_18_greater']
+2026-01-15 10:35:49,724 - ingestion.loader - INFO - Removed 967 duplicate rows
+2026-01-15 10:35:49,728 - ingestion.loader - INFO - [OK] File loaded successfully: (199033, 7)
+2026-01-15 10:35:54,090 - schema.analyzer - INFO - Starting schema analysis...
+2026-01-15 10:35:54,177 - schema.analyzer - INFO -   [OK] Time column detected: date
+2026-01-15 10:35:54,189 - schema.analyzer - INFO -   [OK] Identified 1 ID columns (excluded from analysis)
+2026-01-15 10:35:54,254 - schema.analyzer - INFO -   [OK] Found 3 numeric columns: ['age_0_5', 'age_5_17', 'age_18_greater']...
+2026-01-15 10:35:54,354 - schema.analyzer - INFO -   [OK] Found 2 categorical columns: ['state', 'district']...
+2026-01-15 10:35:54,365 - schema.analyzer - INFO -   [OK] Found 3 geographic columns: ['state', 'district', 'pincode']
+2026-01-15 10:35:54,675 - schema.analyzer - INFO - [OK] Schema analysis complete
+2026-01-15 10:35:54,730 - ml_models.analytics - INFO - Trend metrics: slope=1595.1394, r²=0.211, growth=516936.4%, direction=Up, strength=Weak
+2026-01-15 10:35:54,731 - ml_models.analytics - INFO - [OK] Detected 10 change points using CUSUM
+2026-01-15 10:35:54,734 - ml_models.forecasting - INFO - Starting forecast for age_0_5...
+2026-01-15 10:35:54,770 - ml_models.forecasting - INFO - Data aggregated to 91 time points
+2026-01-15 10:35:54,774 - ml_models.forecasting - INFO - Using auto_arima for automatic parameter selection...
+2026-01-15 10:35:55,339 - ml_models.forecasting - INFO - Auto ARIMA selected order: (2, 0, 0)
+2026-01-15 10:35:55,339 - ml_models.forecasting - INFO - Generating forecast for 26 periods...
+2026-01-15 10:35:55,342 - ml_models.forecasting - INFO - Irregular time series. Median interval: 1 days 00:00:00
+2026-01-15 10:35:55,347 - ml_models.forecasting - INFO - Forecast dates: 2026-01-01 00:00:00 to 2026-01-26 00:00:00
+2026-01-15 10:35:55,347 - ml_models.forecasting - INFO - Forecast generated successfully. Growth rate: -56.81%, Trend: Downward
+2026-01-15 10:35:55,516 - visualization.plots - INFO - [OK] Trend plot: age_0_5
+2026-01-15 10:35:55,965 - visualization.plots - INFO - [OK] Forecast plot created
+2026-01-15 10:35:56,582 - visualization.plots - INFO - [OK] Category comparison: 15 categories
